@@ -11,29 +11,29 @@ public class Supplier {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column( name = "rut", nullable = false, length = 12)
+    @Column(name = "rut", nullable = false, unique = true, length = 12)
     private String rut;
 
-    @Column( name = "name", nullable = false, unique = true, length = 150)
+    @Column(name = "name", nullable = false, length = 150)
     private String name;
 
-    @Column( name = "email", length = 255)
+    @Column(name = "email", length = 254)
     private String email;
 
-    @Column( name = "phone", length = 20)
+    @Column(name = "phone", length = 20)
     private String phone;
 
-    @Column( name = "address", length = 255)
+    @Column(name = "address", length = 255)
     private String address;
 
-    @Column( name = "active", nullable = false)
+    @Column(name = "active", nullable = false)
     private boolean active = true;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
     //constructores
-    public Supplier() {
+    protected Supplier() {
     }
 
     public Supplier(String rut, String name, String email, String phone, String address) {
