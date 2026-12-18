@@ -125,7 +125,7 @@ public class InventoryMovement {
         this.createdAt = Instant.now();
     }
 
-//getter y setter
+//getter
     public Long getId() { return id;}
     public MovementType getMovementType() {return movementType;}
     public BigDecimal getQuantity() {return quantity;}
