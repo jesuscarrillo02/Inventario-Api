@@ -2,6 +2,8 @@ package com.inventory_api.inventori_api.entity;
 
 import java.time.Instant;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "category")
@@ -11,9 +13,12 @@ public class Category {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank
+    @Size(max = 100)
     @Column( name = "name", nullable = false, unique = true, length = 100)
     private String name;
 
+    @Size(max = 500)
     @Column(name = "description",length = 500)
     private String description;
 

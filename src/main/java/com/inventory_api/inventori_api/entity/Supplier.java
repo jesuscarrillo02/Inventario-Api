@@ -2,6 +2,9 @@ package com.inventory_api.inventori_api.entity;
 
 import java.time.Instant;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "supplier")
@@ -11,18 +14,25 @@ public class Supplier {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank
+    @Size(max = 12)
     @Column(name = "rut", nullable = false, unique = true, length = 12)
     private String rut;
 
+    @NotBlank
+    @Size(max = 150)
     @Column(name = "name", nullable = false, length = 150)
     private String name;
 
+    @Email
+    @Size(max = 254)
     @Column(name = "email", length = 254)
     private String email;
 
     @Column(name = "phone", length = 20)
     private String phone;
 
+    @Size(max = 255)
     @Column(name = "address", length = 255)
     private String address;
 
