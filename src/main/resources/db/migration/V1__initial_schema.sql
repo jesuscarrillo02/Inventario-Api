@@ -232,7 +232,7 @@ CREATE TABLE audit_log (
 
     action VARCHAR(100) NOT NULL,
     entity_name VARCHAR(100) NOT NULL,
-    entity_id BIGINT,
+    entity_id VARCHAR(100) NOT NULL,
 
     details TEXT,
 
